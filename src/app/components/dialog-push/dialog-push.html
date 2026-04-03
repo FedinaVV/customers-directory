@@ -1,0 +1,43 @@
+<div class="dialog-push">
+  <div class="dialog-push__content">
+    <div class="dialog-push__header header">
+      <h1 class="header__title">Новая Push-рассылка</h1>
+      <img src="/assets/icons/cross.svg" alt="close" (click)="closeDialog()">
+    </div>
+    <div class="dialog-push__main main">
+      <div class="main__textarea">
+        <h3 class="main__title">Текст сообщения</h3>
+        <textarea [(ngModel)]="messageText" (input)="onInput()"></textarea>
+        <div *ngIf="isShowText" class="main__text-error">Заполните текст сообщения!</div>
+      </div>
+      <div class="main__preview">
+        <h3 class="main__title">Превью</h3>
+        <div class="main__preview-content">
+          <img src="/assets/icons/preview.svg" alt="preview">
+          <div class="main__preview-message">
+            <h4 class="main__preview-name">Имя отправителя</h4>
+            <div class="main__preview-text">{{ messageText }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="main__date">
+        <h3 class="main__title">Дата отправки рассылки</h3>
+        <select class="main__select" (change)="onSelectChange($event)">
+          <option value="now" selected>Сейчас</option>
+          <option value="showDatepicker">Выбрать дату</option>
+        </select>
+        <ng-container *ngIf="showDatepicker">
+          <mat-form-field class="main__datepicker">
+            <input matInput [(ngModel)]="selectedDate" [matDatepicker]="picker" placeholder="Выберите дату" readonly>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  <div class="dialog-push__footer footer">
+    <button class="footer__btn footer__btn-cancel" (click)="closeDialog()">Отмена</button>
+    <button class="footer__btn footer__btn-send" (click)="sendPush()">Отправить</button>
+  </div>
+</div>

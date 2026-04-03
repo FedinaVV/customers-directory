@@ -1,0 +1,22 @@
+<div class="auth">
+  <div class="form">
+    <div class="form__header">
+      <img src="/assets/icons/logo.svg" alt="logo" class="form__logo">
+      <h2 class="form__title">Добро пожаловать в Тейка</h2>
+      <div class="form__subtitle">Начните сегодня</div>
+    </div>
+    <div class="form__inputs" [formGroup]="form">
+      <input type="text" formControlName="login" placeholder="Номер телефона / Адрес эл. почты">
+      <input type="password" formControlName="password" placeholder="Введите пароль">
+      <button class="form__btn" [disabled]="!form.controls.login.value || !form.controls.password.value" (click)="authCustom()">Войти</button>
+      <div class="form__footer footer">
+        <div class="footer__or">{{"или" | uppercase}}</div>
+        <div class="footer__registr">Уже есть аккаунт? <a href="#">Зарегистрироваться</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="info">
+    <img src="/assets/images/loyalty-program-img.png" alt="loyalty-program">
+  </div>
+</div>
+

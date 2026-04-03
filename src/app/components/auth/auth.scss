@@ -1,0 +1,129 @@
+.auth {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form {
+  max-width: 392px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+
+  &__header {
+    margin-bottom: 55px;
+  }
+
+  &__logo {
+    margin-bottom: 45px;
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -3%;
+    line-height: 135%;
+    color: #1f1f1f;
+  }
+
+  &__subtitle {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -3%;
+    line-height: 135%;
+    color: #999999;
+  }
+
+  &__btn {
+    height: 46px;
+    border-radius: 5px;
+    background-color: #1f1f1f;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  &__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    input {
+      padding: 14px 0;
+      border: none;
+      outline: none;
+      border-bottom: 1px solid #999999;
+    }
+  }
+
+}
+
+.footer {
+  &__or {
+    font-size: 14px;
+    font-weight: 700;
+    color: #999999;
+    margin-bottom: 10px;
+
+    text-align: center;
+    overflow: hidden;
+    height: 46px;
+    line-height: 46px;
+  }
+
+  &__or::before,
+  &__or::after {
+    content: '';
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    width: 100%;
+    height: 1px;
+    background: #999999;
+  }
+
+  &__or::before{
+    margin-left: -100%;
+    left: -20px;
+  }
+
+  &__or::after{
+    margin-right: -100%;
+    right: -20px;
+  }
+
+  &__registr {
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.info {
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .form {
+    padding: 0 10px;
+
+    &__title,
+    &__subtitle {
+      font-size: 18px;
+    }
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .auth {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form {
+    margin-top: 20px;
+  }
+}

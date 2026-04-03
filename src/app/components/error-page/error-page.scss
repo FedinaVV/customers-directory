@@ -1,0 +1,13 @@
+.error-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.error-image {
+  max-width: 100%;
+  height: auto;
+}
+
